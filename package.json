@@ -1,17 +1,52 @@
 {
-  "name": "mock-api",
-  "version": "1.0.0",
-  "description": "API Fake com json-server e Swagger UI",
-  "main": "server.js",
+  "name": "sistema-treinamentos-mobile",
+  "version": "0.1.0",
+  "description": "Aplicativo Mobile do Sistema de Gestão de Treinamentos - API Mock + App Mobile",
+  "main": "node_modules/expo/AppEntry.js",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
+    "api": "node server.js",
+    "api:dev": "nodemon server.js",
+    "app:start": "expo start",
+    "app:web": "expo start --web",
+    "app:build": "expo export --platform web",
+    "app:eject": "expo eject",
+    "app:test": "jest",
+    "app:lint": "eslint src --ext .ts,.tsx",
+    "app:type-check": "tsc --noEmit",
+    "start": "expo start",
     "dev": "nodemon server.js"
   },
   "dependencies": {
+    "axios": "^1.6.2",
+    "expo": "^50.0.0",
+    "expo-font": "~11.10.0",
+    "expo-router": "^3.4.0",
+    "expo-splash-screen": "~0.26.0",
+    "expo-status-bar": "~1.11.0",
     "json-server": "^0.17.4",
-    "swagger-ui-express": "^5.0.1"
+    "react": "18.2.0",
+    "react-native": "0.73.2",
+    "react-native-gesture-handler": "~2.14.0",
+    "react-native-paper": "^5.11.4",
+    "react-native-reanimated": "~3.6.0",
+    "swagger-ui-express": "^5.0.1",
+    "zustand": "^4.4.1",
+    "@react-navigation/native": "^6.1.8",
+    "@react-navigation/stack": "^6.3.17",
+    "@react-navigation/bottom-tabs": "^6.5.11",
+    "@react-navigation/drawer": "^6.6.8"
   },
   "devDependencies": {
-    "nodemon": "^3.1.0"
+    "@babel/core": "^7.23.3",
+    "@types/react": "^18.2.37",
+    "@types/react-native": "^0.73.0",
+    "babel-plugin-module-resolver": "^5.0.0",
+    "nodemon": "^3.1.0",
+    "typescript": "^5.2.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

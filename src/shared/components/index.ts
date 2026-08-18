@@ -1,5 +1,17 @@
-// Componentes compartilhados entre features.
-export const sharedComponents = {
-  loader: 'Loader',
-  emptyState: 'EmptyState',
+/**
+ * Shared Components
+ * 
+ * Exporta componentes reutilizáveis entre múltiplas features.
+ */
+
+export const components = {
+  Button: 'Button',
+  Card: 'Card',
+  Text: 'Text',
+  Input: 'Input',
+  Loading: 'Loading',
+  Error: 'Error',
+  Empty: 'Empty',
 };
+
+export default components;

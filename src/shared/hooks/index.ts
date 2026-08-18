@@ -1,4 +1,13 @@
-// Hooks compartilhados por features.
-export const sharedHooks = {
-  useAuth: 'useAuth',
+/**
+ * Shared Hooks
+ * 
+ * Exporta hooks reutilizáveis entre múltiplas features.
+ */
+
+export const hooks = {
+  useAsync: 'useAsync',
+  useFetch: 'useFetch',
+  useDebounce: 'useDebounce',
 };
+
+export default hooks;

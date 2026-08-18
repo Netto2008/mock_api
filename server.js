@@ -1,9 +1,13 @@
-const jsonServer = require('json-server');
-const swaggerUi = require('swagger-ui-express');
-const express = require('express');
-const path = require('path');
-const fs = require('fs');
-const config = require('./config');
+import jsonServer from 'json-server';
+import swaggerUi from 'swagger-ui-express';
+import express from 'express';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+import config from './config.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // ─── Setup ────────────────────────────────────────────────────────────────────
 
@@ -329,7 +333,8 @@ server.use(validarRequisicao);
 
 // ─── Reescrita e roteador do json-server ──────────────────────────────────────
 
-server.use(jsonServer.rewriter(require('./routes.json')));
+const routesConfig = JSON.parse(fs.readFileSync(path.join(__dirname, 'routes.json'), 'utf-8'));
+server.use(jsonServer.rewriter(routesConfig));
 server.use(router);
 
 // ─── Start ────────────────────────────────────────────────────────────────────

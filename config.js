@@ -1,7 +1,7 @@
 // Configuração da Mock API
 // Altere os valores abaixo para controlar o comportamento da simulação
 
-module.exports = {
+export default {
   // Simular atraso nas respostas da API
   simularLatencia: false,
   latenciaMinima: 200,      // ms
