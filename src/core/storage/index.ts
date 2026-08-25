@@ -21,7 +21,7 @@ export interface StorageService {
 }
 
 class StorageServiceImpl implements StorageService {
-  async setToken(token: string): Promise<void> {
+  async setToken(_token: string): Promise<void> {
     console.log('[Storage] setToken');
   }
 
@@ -33,7 +33,7 @@ class StorageServiceImpl implements StorageService {
     // Implementar
   }
 
-  async setUser(user: any): Promise<void> {
+  async setUser(_user: any): Promise<void> {
     // Implementar
   }
 
@@ -45,15 +45,15 @@ class StorageServiceImpl implements StorageService {
     // Implementar
   }
 
-  async setItem(key: string, value: any): Promise<void> {
+  async setItem(_key: string, _value: any): Promise<void> {
     // Implementar
   }
 
-  async getItem<T = any>(key: string): Promise<T | null> {
+  async getItem<T = any>(_key: string): Promise<T | null> {
     return null;
   }
 
-  async removeItem(key: string): Promise<void> {
+  async removeItem(_key: string): Promise<void> {
     // Implementar
   }
 

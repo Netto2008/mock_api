@@ -7,7 +7,7 @@
 export const delay = async (ms = 0): Promise<void> => 
   new Promise((resolve) => setTimeout(resolve, ms));
 
-export const formatDate = (date: Date, format?: string): string => {
+export const formatDate = (date: Date, _format?: string): string => {
   return date.toISOString();
 };
 

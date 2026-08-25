@@ -7,7 +7,7 @@
  * - Gerenciar o estado de autenticação
  */
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
@@ -36,6 +36,7 @@ export default function App() {
         // TODO: Verificar token em storage
         // const token = await storage.getToken();
         // setIsSignedIn(!!token);
+        setIsSignedIn(true);
       } catch (e) {
         console.error('Failed to restore token:', e);
       } finally {
@@ -52,12 +53,6 @@ export default function App() {
   return (
     <PaperProvider>
       <View style={{ flex: 1, backgroundColor: '#fff' }}>
-        {/* 
-          TODO: Implementar navegação condicional
-          - Se autenticado: MainStack (Dashboard, Treinamentos, Certificados, Perfil)
-          - Se não autenticado: AuthStack (Login)
-          - Se carregando: SplashScreen
-        */}
         <View
           style={{
             flex: 1,
@@ -65,9 +60,15 @@ export default function App() {
             alignItems: 'center',
           }}
         >
-          {/* Placeholder: será substituído pela navegação real */}
+          {isLoading ? (
+            <>{/* Placeholder: splash screen */}</>
+          ) : isSignedIn ? (
+            <>{/* Placeholder: MainStack */}</>
+          ) : (
+            <>{/* Placeholder: AuthStack */}</>
+          )}
         </View>
-        <StatusBar barStyle="dark-content" />
+        <StatusBar style="dark" />
       </View>
     </PaperProvider>
   );

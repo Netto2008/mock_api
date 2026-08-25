@@ -21,26 +21,15 @@ export interface ApiClientConfig {
 }
 
 class ApiClient {
-  private baseURL: string;
-  private timeout: number;
-
-  constructor(config: ApiClientConfig) {
-    this.baseURL = config.baseURL;
-    this.timeout = config.timeout;
-  }
-
-  async get<T = any>(path: string): Promise<ApiResponse<T>> {
+  async get<T = any>(_path: string): Promise<ApiResponse<T>> {
     return { data: {} as T, status: 200 };
   }
 
-  async post<T = any>(path: string, data?: any): Promise<ApiResponse<T>> {
+  async post<T = any>(_path: string, _data?: any): Promise<ApiResponse<T>> {
     return { data: {} as T, status: 201 };
   }
 }
 
-export const api = new ApiClient({
-  baseURL: 'http://localhost:3000',
-  timeout: 10000,
-});
+export const api = new ApiClient();
 
 export default api;
